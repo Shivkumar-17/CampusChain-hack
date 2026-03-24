@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<!-- saved from url=(0117)file:///C:/Users/Asus/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/Downloads/CampusChain_v3_3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusChain — Reva University</title>
+<link href="./CampusChain — Reva University_files/css2" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2ece4;--surface:#e8e0d6;--surface2:#ddd4c8;--border:#c8bfb4;
+  --text:#1a0a2e;--accent:#4a0080;--accent-h:#6200aa;
+  --orange:#d4500a;--orange-h:#e86020;--green:#1a6b1a;--gold:#a06800;
+  --muted:#7a6e66;--card:#faf6f0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+button,a,[onclick]{cursor:pointer!important;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");opacity:.5;}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(110px);}
+.orb1{width:500px;height:500px;background:rgba(74,0,128,.07);top:-180px;left:-100px;animation:o1 14s ease-in-out infinite;}
+.orb2{width:380px;height:380px;background:rgba(212,80,10,.06);bottom:-80px;right:-80px;animation:o2 17s ease-in-out infinite;}
+.orb3{width:260px;height:260px;background:rgba(74,0,128,.04);top:45%;left:58%;animation:o3 11s ease-in-out infinite;}
+@keyframes o1{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,35px)}}
+@keyframes o2{0%,100%{transform:translate(0,0)}50%{transform:translate(-35px,-55px)}}
+@keyframes o3{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-45px)}}
+#particleCanvas{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.25;}
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:300;}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 rgba(74,0,128,0)}50%{box-shadow:0 0 22px rgba(74,0,128,.3)}}
+@keyframes dotGlow{0%,100%{box-shadow:0 0 0 rgba(74,0,128,0)}50%{box-shadow:0 0 9px 3px rgba(74,0,128,.5)}}
+@keyframes btnPulse{0%,100%{box-shadow:4px 4px 0 var(--text)}50%{box-shadow:6px 6px 0 var(--accent)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes txSlide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes modalPop{from{opacity:0;transform:scale(.87) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes iconBounce{from{transform:scale(0) rotate(-12deg)}to{transform:scale(1) rotate(0)}}
+@keyframes toastIn{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fillGrow{from{width:0!important}}
+@keyframes statFlash{0%{color:var(--orange);transform:scale(1.18)}100%{color:#fff;transform:scale(1)}}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+@keyframes connectPulse{0%,100%{box-shadow:4px 4px 0 var(--text)}50%{box-shadow:4px 4px 0 var(--text),0 0 18px rgba(74,0,128,.45)}}
+@keyframes convertFlow{0%{opacity:0;transform:translateX(-10px)}100%{opacity:1;transform:translateX(0)}}
+.hero-badge{animation:reveal .7s cubic-bezier(.16,1,.3,1) both,badgePulse 3s ease-in-out 1s infinite;}
+.hero h1{animation:reveal .7s cubic-bezier(.16,1,.3,1) .15s both;}
+.hero p{animation:reveal .7s cubic-bezier(.16,1,.3,1) .28s both;}
+.hero-btns{animation:reveal .7s cubic-bezier(.16,1,.3,1) .4s both;}
+.hero-badge .dot{animation:blink 2s infinite,dotGlow 2s ease-in-out infinite;}
+.page.active{animation:pageIn .45s cubic-bezier(.16,1,.3,1);}
+.card{transition:border-color .3s,transform .3s,box-shadow .3s;}
+.card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:6px 6px 0 var(--accent);}
+.btn-primary{animation:btnPulse 3s ease-in-out infinite;}
+.logo{animation:logoFloat 4s ease-in-out infinite;display:inline-block;}
+.nav-links a{position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--accent);transition:width .25s;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.tx-item{animation:txSlide .4s cubic-bezier(.16,1,.3,1) both;}
+.modal{animation:modalPop .4s cubic-bezier(.34,1.56,.64,1);}
+.success-icon{animation:iconBounce .6s cubic-bezier(.34,1.56,.64,1) .1s both;display:block;}
+.toast.show{animation:toastIn .4s cubic-bezier(.16,1,.3,1);}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(74,0,128,.1);}
+.progress-fill{animation:fillGrow 1.2s cubic-bezier(.16,1,.3,1) both;}
+.connect-btn:not(.connected){animation:connectPulse 2.5s ease-in-out infinite;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:2.5px solid var(--text);background:var(--bg);position:sticky;top:0;z-index:100;gap:24px;}
+.account-btn{width:38px;height:38px;border-radius:50%;background:var(--text);color:var(--bg);border:2.5px solid var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .2s;flex-shrink:0;box-shadow:3px 3px 0 var(--accent);}
+.account-btn:hover{background:var(--accent);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--text);}
+.login-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center;}
+.login-overlay.show{display:flex;}
+.login-modal{background:var(--card);border:2.5px solid var(--text);border-radius:20px;padding:36px;width:360px;box-shadow:8px 8px 0 var(--text);animation:modalPop .4s cubic-bezier(.34,1.56,.64,1);}
+.login-title{font-family:'Unbounded',sans-serif;font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:6px;}
+.login-sub{color:var(--muted);font-size:13px;margin-bottom:28px;}
+.login-option{display:flex;align-items:center;gap:16px;padding:18px;border:2.5px solid var(--border);border-radius:14px;cursor:pointer;transition:all .2s;margin-bottom:12px;background:var(--surface);}
+.login-option:hover{border-color:var(--accent);background:rgba(74,0,128,.06);transform:translateX(4px);}
+.login-option-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.login-option-text{flex:1;}
+.login-option-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:3px;}
+.login-option-desc{font-size:12px;color:var(--muted);}
+.login-close{width:100%;margin-top:8px;padding:10px;background:transparent;border:2px solid var(--border);border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;cursor:pointer;color:var(--muted);transition:all .2s;}
+.login-close:hover{border-color:var(--text);color:var(--text);}
+.role-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-left:8px;}
+.role-badge.student{background:rgba(93,232,93,.15);color:var(--green);}
+.role-badge.admin{background:rgba(74,0,128,.15);color:var(--accent);}
+.logo-area{display:flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;}
+.logo-img{width:36px;height:36px;border-radius:8px;object-fit:cover;border:2px solid var(--accent);}
+.logo-text{font-family:'Unbounded',sans-serif;font-weight:900;font-size:15px;color:var(--text);letter-spacing:-.3px;}
+.logo-text span{color:var(--accent);}
+.nav-links{display:flex;gap:22px;align-items:center;flex:1;justify-content:center;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.connect-btn{background:var(--text);color:var(--bg);border:none;padding:10px 20px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;box-shadow:4px 4px 0 var(--accent);display:flex;align-items:center;gap:8px;transition:all .2s;}
+.connect-btn:hover{background:var(--accent);color:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--text);}
+.connect-btn.connected{background:var(--accent);color:#fff;box-shadow:4px 4px 0 var(--text);}
+.wallet-dot{width:8px;height:8px;border-radius:50%;background:#5de85d;animation:blink 2s infinite;}
+.net-bar{background:var(--accent);color:rgba(255,255,255,.85);padding:7px 40px;font-size:11px;letter-spacing:.4px;font-weight:600;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--text);position:relative;z-index:99;}
+.net-bar a{color:rgba(255,255,255,.7);text-decoration:none;}.net-bar a:hover{color:#fff;}
+.page{display:none;padding:44px 48px;position:relative;z-index:1;}
+.page.active{display:block;}
+.hero{text-align:center;padding:80px 48px 60px;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:var(--bg);padding:7px 20px;border-radius:100px;font-size:11px;margin-bottom:28px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#5de85d;}
+.hero h1{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(34px,5.5vw,80px);line-height:1.0;letter-spacing:-3px;margin-bottom:20px;color:var(--text);text-transform:uppercase;}
+.hero h1 .grad{background:linear-gradient(135deg,var(--accent) 0%,var(--orange) 40%,var(--accent-h) 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:gradShift 5s ease infinite;}
+.hero p{color:var(--muted);font-size:17px;max-width:540px;margin:0 auto 40px;line-height:1.75;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--text);color:var(--bg);border:none;padding:14px 32px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;box-shadow:4px 4px 0 var(--accent);transition:all .2s;position:relative;overflow:hidden;}
+.btn-primary:hover{background:var(--accent);color:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--text);}
+.btn-secondary{background:transparent;color:var(--text);border:2.5px solid var(--text);padding:14px 32px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;box-shadow:4px 4px 0 var(--border);}
+.btn-secondary:hover{background:var(--text);color:var(--bg);box-shadow:4px 4px 0 var(--accent);}
+.stats-row{display:flex;justify-content:center;gap:0;border-top:2.5px solid var(--text);border-bottom:2.5px solid var(--text);background:var(--accent);}
+.stat{text-align:center;padding:24px 40px;flex:1;border-right:2px solid rgba(255,255,255,.2);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:900;color:#fff;}
+.stat-label{font-size:10px;color:rgba(255,255,255,.65);margin-top:5px;text-transform:uppercase;letter-spacing:.7px;font-weight:600;}
+.section-title{font-family:'Unbounded',sans-serif;font-weight:900;font-size:24px;letter-spacing:-1px;margin-bottom:8px;text-transform:uppercase;}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:28px;}
+.card{background:var(--card);border:2.5px solid var(--text);border-radius:18px;padding:24px;position:relative;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;}
+.form-group{margin-bottom:18px;}
+.form-label{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:8px;display:block;letter-spacing:1px;text-transform:uppercase;}
+.form-input{width:100%;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s;outline:none;}
+.form-input::placeholder{color:var(--muted);}
+.form-select{width:100%;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;appearance:none;transition:border-color .2s;}
+.form-select:focus{border-color:var(--accent);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.leaderboard-item{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1.5px solid var(--border);}
+.leaderboard-item:last-child{border-bottom:none;}
+.rank{font-family:'Unbounded',sans-serif;font-weight:900;font-size:17px;width:28px;color:var(--muted);}
+.rank.top1{color:var(--gold)}.rank.top2{color:#777}.rank.top3{color:var(--orange)}
+.avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(74,0,128,.08);}
+.student-info{flex:1;}
+.student-name{font-weight:600;font-size:14px;color:var(--text);}
+.student-dept{font-size:11px;color:var(--muted);}
+.token-balance{font-family:'Unbounded',sans-serif;font-weight:700;color:var(--accent);font-size:13px;}
+.tx-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1.5px solid var(--border);font-size:13px;}
+.tx-item:last-child{border-bottom:none;}
+.tx-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.tx-icon.send{background:rgba(74,0,128,.1);}
+.tx-icon.create{background:rgba(26,107,26,.1);}
+.tx-icon.convert{background:rgba(212,80,10,.1);}
+.tx-hash{font-family:monospace;color:var(--accent);font-size:11px;}
+.tx-detail{color:var(--muted);font-size:11px;margin-top:2px;}
+.tx-time{color:var(--muted);font-size:11px;margin-left:auto;flex-shrink:0;}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+.badge-green{background:rgba(26,107,26,.1);color:var(--green);}
+.badge-ru{background:rgba(74,0,128,.1);color:var(--accent);}
+.badge-red{background:rgba(212,80,10,.1);color:var(--orange);}
+.badge-gold{background:rgba(160,104,0,.1);color:var(--gold);}
+.btn-send{background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;box-shadow:3px 3px 0 var(--text);transition:all .2s;white-space:nowrap;}
+.btn-send:hover{background:var(--accent-h);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--text);}
+.btn-outline{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:10px 20px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;}
+.btn-outline:hover{background:var(--accent);color:#fff;}
+.chain-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(74,0,128,.12);border:1.5px solid rgba(74,0,128,.3);padding:4px 12px;border-radius:100px;font-size:11px;color:var(--accent);font-weight:700;}
+.toast{position:fixed;bottom:32px;right:32px;background:var(--text);color:var(--bg);border:2px solid var(--accent);border-radius:16px;padding:16px 22px;font-size:13px;z-index:999;display:none;max-width:320px;box-shadow:6px 6px 0 var(--accent);}
+.toast.show{display:block;}
+.toast-title{font-weight:700;color:#5de85d;margin-bottom:4px;font-family:'Unbounded',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+.toast-body{color:rgba(255,255,255,.6);font-size:11px;font-family:monospace;word-break:break-all;}
+.modal-overlay{position:fixed;inset:0;background:rgba(26,10,46,.65);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--card);border:2.5px solid var(--text);border-radius:22px;padding:36px;max-width:480px;width:90%;box-shadow:8px 8px 0 var(--accent);}
+.modal h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:19px;margin-bottom:8px;text-transform:uppercase;letter-spacing:-.5px;}
+.modal p{color:var(--muted);font-size:13px;margin-bottom:20px;}
+.tx-detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1.5px solid var(--border);font-size:12px;}
+.tx-detail-row:last-child{border:none;}
+.tx-detail-row .label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;}
+.tx-detail-row .value{font-family:monospace;color:var(--accent);font-size:11px;}
+.tx-detail-row .value.green{color:var(--accent);font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;}
+.modal-close{width:100%;margin-top:20px;background:var(--text);border:none;color:var(--bg);padding:13px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;box-shadow:4px 4px 0 var(--accent);transition:all .2s;}
+.modal-close:hover{background:var(--accent);color:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--text);}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;border-radius:3px;background:var(--accent);}
+/* Club cards */
+.club-card{background:var(--card);border:2.5px solid var(--text);border-radius:16px;padding:22px;position:relative;overflow:hidden;transition:all .25s;}
+.club-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.club-card:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--text);}
+/* Token flow visual */
+.flow-arrow{display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted);}
+.ru-token-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:6px 14px;border-radius:100px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;}
+/* Student wallet */
+.wallet-card{background:var(--accent);color:#fff;border:2.5px solid var(--text);border-radius:18px;padding:28px;box-shadow:8px 8px 0 var(--text);}
+.wallet-balance{font-family:'Unbounded',sans-serif;font-weight:900;font-size:48px;letter-spacing:-2px;}
+.earned-from{background:rgba(255,255,255,.12);border-radius:12px;padding:14px;margin-top:16px;}
+.earned-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:12px;}
+.earned-row:last-child{border:none;}
+/* Redeem items */
+.redeem-card{background:var(--card);border:2.5px solid var(--text);border-radius:14px;padding:18px;transition:all .2s;}
+.redeem-card:hover{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent);transform:translateY(-3px);}
+.redeem-cost{font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;color:var(--accent);}
+/* Event card */
+.event-card{background:var(--card);border:2.5px solid var(--text);border-radius:16px;padding:22px;transition:all .2s;}
+.event-card:hover{border-color:var(--accent);box-shadow:5px 5px 0 var(--accent);}
+.reward-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(74,0,128,.1);border:1.5px solid rgba(74,0,128,.2);padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;color:var(--accent);}
+/* Tab switcher */
+.tabs{display:flex;gap:0;border:2.5px solid var(--text);border-radius:100px;overflow:hidden;width:fit-content;margin-bottom:28px;}
+.tab{padding:10px 24px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border:none;background:transparent;color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif;}
+.tab.active{background:var(--text);color:var(--bg);}
+/* Role switch */
+.role-switch{display:flex;gap:12px;margin-bottom:24px;}
+.role-btn{flex:1;padding:16px;border:2.5px solid var(--border);border-radius:14px;background:var(--card);font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;transition:all .2s;text-align:center;}
+.role-btn.active{border-color:var(--accent);background:rgba(74,0,128,.06);color:var(--accent);}
+.role-btn .role-icon{font-size:24px;display:block;margin-bottom:6px;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+@media(max-width:768px){nav{padding:12px 16px;}.hero{padding:48px 20px 36px;}.page{padding:20px;}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}.stats-row{flex-wrap:wrap;}.form-row{grid-template-columns:1fr;}.net-bar{padding:7px 16px;font-size:10px;}}
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas" width="1440" height="681"></canvas>
+<canvas id="confettiCanvas" width="1440" height="681"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+
+<nav>
+  <a class="logo-area" onclick="showPage(&#39;home&#39;)">
+    <!-- RU Logo placeholder — replace src with your actual logo path -->
+    <div style="width:36px;height:36px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Unbounded',sans-serif;font-weight:900;font-size:13px;border:2px solid var(--text);">RU</div>
+  </a>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a onclick="showPage('clubs')" id="nav-clubs">Clubs</a>
+    <a onclick="showPage('events')" id="nav-events">Events</a>
+    <a onclick="showPage('txlog')" id="nav-txlog">Tx Log</a>
+    <a onclick="showPage('admin')" id="nav-admin" style="display:none;">Club Admin</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="connect-btn" id="connectBtn" onclick="connectWallet()">🦊 Connect Wallet</button>
+    <button class="account-btn" id="accountBtn" onclick="openLoginModal()" title="Login">👤</button>
+    <button id="logoutBtn" onclick="doLogout()" style="display:none;background:transparent;border:2px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:11px;transition:all .2s;" onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Logout ↩</button>
+  </div>
+</nav>
+
+<!-- ══════════════════ LOGIN PAGE ══════════════════ -->
+<div id="loginPage" style="position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center;">
+  <div style="width:100%;max-width:440px;padding:24px;">
+
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:36px;">
+      <div style="width:56px;height:56px;border-radius:14px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:'Unbounded',sans-serif;font-weight:900;font-size:18px;border:2.5px solid var(--text);box-shadow:4px 4px 0 var(--text);margin-bottom:14px;">RU</div>
+      <div style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:22px;letter-spacing:-1px;">Campus<span style="color:var(--accent);">Chain</span></div>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px;">Reva University Token Platform</div>
+    </div>
+
+    <!-- Role Tabs -->
+    <div style="display:flex;background:var(--surface);border-radius:12px;padding:4px;margin-bottom:24px;border:2px solid var(--border);">
+      <button id="tabStudent" onclick="switchLoginTab('student')" style="flex:1;padding:10px;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;background:var(--accent);color:#fff;transition:all .2s;">🎓 Student</button>
+      <button id="tabAdmin" onclick="switchLoginTab('admin')" style="flex:1;padding:10px;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;background:transparent;color:var(--muted);transition:all .2s;">🏛️ Club Admin</button>
+    </div>
+
+    <!-- Login Card -->
+    <div style="background:var(--card);border:2.5px solid var(--text);border-radius:20px;padding:32px;box-shadow:6px 6px 0 var(--accent);">
+
+      <!-- Student Form -->
+      <div id="studentForm">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;margin-bottom:20px;">Student Login</div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:10px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px;">Student ID / Email</label>
+          <input id="studentUsername" type="text" placeholder="e.g. student@reva.edu" style="width:100%;background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:10px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px;">Password</label>
+          <input id="studentPassword" type="password" placeholder="Enter your password" style="width:100%;background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:12px;margin-bottom:20px;font-size:11px;color:var(--muted);">
+          <span style="font-weight:700;color:var(--accent);">Demo credentials:</span> student@reva.edu / student123
+        </div>
+      </div>
+
+      <!-- Admin Form -->
+      <div id="adminForm" style="display:none;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;margin-bottom:20px;">Club Admin Login</div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:10px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px;">Admin ID / Email</label>
+          <input id="adminUsername" type="text" placeholder="e.g. admin@reva.edu" style="width:100%;background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:10px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px;">Password</label>
+          <input id="adminPassword" type="password" placeholder="Enter admin password" style="width:100%;background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:12px;margin-bottom:20px;font-size:11px;color:var(--muted);">
+          <span style="font-weight:700;color:var(--accent);">Demo credentials:</span> admin@reva.edu / admin123
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div id="loginError" style="color:#c0392b;font-size:12px;margin-bottom:14px;display:none;background:rgba(192,57,43,.08);padding:10px;border-radius:8px;text-align:center;font-weight:600;">❌ Incorrect credentials. Please try again.</div>
+
+      <!-- Login Button -->
+      <button onclick="doLogin()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:14px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;box-shadow:4px 4px 0 var(--text);transition:all .2s;letter-spacing:.3px;">Login to CampusChain →</button>
+
+    </div>
+
+    <div style="text-align:center;margin-top:16px;font-size:11px;color:var(--muted);">Powered by Shardeum Blockchain · Chain ID 8119</div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL (keep for backward compat but hidden) -->
+<div class="login-overlay" id="loginOverlay" onclick="closeLoginModal(event)" style="display:none!important;">
+  <div class="login-modal">
+    <div class="login-title">Welcome Back 👋</div>
+    <div class="login-sub">Choose how you want to access the platform</div>
+    <div class="login-option" onclick="loginAs('student')">
+      <div class="login-option-icon" style="background:rgba(93,232,93,.15);">🎓</div>
+      <div class="login-option-text">
+        <div class="login-option-title">Student Login</div>
+        <div class="login-option-desc">View events, check your wallet and token balance</div>
+      </div>
+      <span style="font-size:18px;color:var(--muted);">→</span>
+    </div>
+    <div class="login-option" onclick="loginAs('admin')">
+      <div class="login-option-icon" style="background:rgba(74,0,128,.15);">🏛️</div>
+      <div class="login-option-text">
+        <div class="login-option-title">Club Admin</div>
+        <div class="login-option-desc">Manage tokens, send rewards, view dashboard</div>
+      </div>
+      <span style="font-size:18px;color:var(--muted);">→</span>
+    </div>
+    <button class="login-close" onclick="closeLoginModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="net-bar">
+  <span>🟢 Shardeum EVM Testnet</span><span style="opacity:.3">|</span>
+  <span>Chain ID: 8119</span><span style="opacity:.3">|</span>
+  <span>RU Token · 1 Universal Token for All Clubs</span>
+  <div id="networkStatus" style="margin-left:auto;display:flex;gap:10px;align-items:center;">
+    <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;">● Not Connected</span>
+    <a href="https://explorer-mezame.shardeum.org/" target="_blank">Explorer ↗</a>
+  </div>
+</div>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span>Live on Shardeum · Reva University</div>
+    <h1><span style="display:block;">One Token.</span><span class="grad">Every Club.</span></h1>
+    <p>Participate in club events → Earn exclusive tokens → Use them across campus. Every reward recorded forever on-chain.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage(&#39;student&#39;)">🎓 My Wallet</button>
+      <button class="btn-secondary" onclick="showPage(&#39;events&#39;)">View Events →</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num" id="stat-tokens">4</div><div class="stat-label">Club Tokens</div></div>
+    <div class="stat"><div class="stat-num" id="stat-students">127</div><div class="stat-label">Students Active</div></div>
+    <div class="stat"><div class="stat-num" id="stat-txns">312</div><div class="stat-label">On-Chain Txns</div></div>
+    <div class="stat"><div class="stat-num">RU</div><div class="stat-label">Universal Token</div></div>
+  </div>
+
+  <!-- How It Works -->
+  <div style="padding:48px 0 0;">
+    <div class="section-title">How It Works</div>
+    <div class="section-sub">Model B Token System — Club tokens convert to RU automatically</div>
+    <div style="background:var(--card);border:2.5px solid var(--text);border-radius:20px;padding:32px;box-shadow:6px 6px 0 var(--accent);margin-bottom:32px;">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:8px;">
+        <div style="text-align:center;">
+          <div style="font-size:32px;margin-bottom:8px;">🎯</div>
+          <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Attend Event</div>
+          <div style="font-size:11px;color:var(--muted);">Dev Track Workshop</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div style="text-align:center;">
+          <div style="background:rgba(74,0,128,.1);border:2px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:8px;">
+            <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:16px;color:var(--accent);">+50 DT</div>
+            <div style="font-size:10px;color:var(--muted);">Dev Track Tokens</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">Club token earned</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">⚡</div>
+          <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Auto Convert</div>
+          <div style="font-size:11px;color:var(--muted);">1:1 ratio on Shardeum</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div style="text-align:center;">
+          <div style="background:var(--accent);border-radius:12px;padding:12px;margin-bottom:8px;">
+            <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:16px;color:#fff;">+50 RU</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.7);">Reva Uni Token</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">Spendable anywhere</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;padding-top:20px;border-top:1.5px solid var(--border);display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="flex:1;background:var(--surface);border-radius:12px;padding:14px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Student sees in wallet</div>
+          <div style="font-size:13px;font-weight:600;">150 RU total · From: Dev Track (50) + Face (100)</div>
+        </div>
+        <div style="flex:1;background:var(--surface);border-radius:12px;padding:14px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">On Shardeum blockchain</div>
+          <div style="font-size:13px;font-weight:600;">Every conversion = real verifiable transaction</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card"><div style="font-size:26px;margin-bottom:12px;">🏛️</div><div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;margin-bottom:8px;text-transform:uppercase;">4 Active Clubs</div><div style="font-size:13px;color:var(--muted);line-height:1.65;">Dev Track, Dev Braze, Face &amp; Force — each with their own token symbol and events.</div></div>
+      <div class="card"><div style="font-size:26px;margin-bottom:12px;">🔁</div><div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;margin-bottom:8px;text-transform:uppercase;">Auto-Conversion</div><div style="font-size:13px;color:var(--muted);line-height:1.65;">Club tokens instantly convert to RU with full source history. You always know which event earned what.</div></div>
+      <div class="card"><div style="font-size:26px;margin-bottom:12px;">🛒</div><div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;margin-bottom:8px;text-transform:uppercase;">Redeem Anywhere</div><div style="font-size:13px;color:var(--muted);line-height:1.65;">Use RU tokens for canteen, library, merch, fest passes, hostels — everything in college.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CLUBS ══════════════════ -->
+<div class="page" id="page-clubs">
+  <div style="margin-bottom:32px;">
+    <div class="section-title">🏛️ Campus Clubs</div>
+    <div class="section-sub">Each club has its own token. Earn club tokens through events — they auto-convert to RU in your wallet.</div>
+  </div>
+  <div class="grid-2" id="clubGrid">
+    <!-- Rendered by JS -->
+  </div>
+  <div style="margin-top:32px;">
+    <div class="card" style="border-left:5px solid var(--gold);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:4px;">➕ Is your club missing?</div>
+          <div style="font-size:13px;color:var(--muted);">Any new club at Reva can register on CampusChain and get their own token.</div>
+        </div>
+        <button class="btn-send" onclick="showPage(&#39;admin&#39;)">Register Your Club →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ EVENTS ══════════════════ -->
+<div class="page" id="page-events">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div class="section-title">🎯 Campus Events</div>
+      <div class="section-sub">Register, participate, earn club tokens — auto-converted to RU on Shardeum</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;" id="clubFilter">
+      <button class="tab active" onclick="filterEvents(&#39;all&#39;,this)">All</button>
+      <button class="tab" onclick="filterEvents(&#39;DT&#39;,this)">Dev Track</button>
+      <button class="tab" onclick="filterEvents(&#39;DB&#39;,this)">Dev Braze</button>
+      <button class="tab" onclick="filterEvents(&#39;FACE&#39;,this)">Face</button>
+      <button class="tab" onclick="filterEvents(&#39;FORCE&#39;,this)">Force</button>
+    </div>
+  </div>
+
+  <!-- How You Earn -->
+  <div class="card" style="margin-bottom:28px;background:var(--accent);border-color:var(--text);">
+    <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:900;font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;">⚡ How You Earn RU Tokens</div>
+    <div class="grid-4">
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:6px;">📋</div>
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-size:10px;color:#fff;font-weight:700;text-transform:uppercase;">Attend</div>
+        <div style="font-size:18px;font-weight:900;color:#5de85d;font-family:&#39;Unbounded&#39;,sans-serif;margin-top:4px;">+50 RU</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:6px;">🤝</div>
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-size:10px;color:#fff;font-weight:700;text-transform:uppercase;">Volunteer</div>
+        <div style="font-size:18px;font-weight:900;color:#5de85d;font-family:&#39;Unbounded&#39;,sans-serif;margin-top:4px;">+100 RU</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:6px;">🥇</div>
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-size:10px;color:#fff;font-weight:700;text-transform:uppercase;">Win</div>
+        <div style="font-size:18px;font-weight:900;color:#ffd700;font-family:&#39;Unbounded&#39;,sans-serif;margin-top:4px;">+500 RU</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.7);">+ ₹Prize</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" id="eventGrid"><!-- Rendered by JS --></div>
+</div>
+
+<!-- ══════════════════ STUDENT WALLET ══════════════════ -->
+<div class="page" id="page-student">
+  <div style="margin-bottom:28px;">
+    <div class="section-title">🎓 My Wallet</div>
+    <div class="section-sub">Your RU token balance, earnings history, and redemption options</div>
+  </div>
+  <div class="grid-2" style="margin-bottom:28px;">
+    <!-- Wallet Balance Card -->
+    <div class="wallet-card" style="background:var(--accent)">
+      <div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:6px;">Total RU Balance</div>
+      <div class="wallet-balance" id="studentBalance">2,150</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:16px;">RU Tokens · Reva University</div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <span class="badge" style="background:rgba(255,255,255,.15);color:#5de85d;">● Connected</span>
+        <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;">Shardeum EVM</span>
+      </div>
+      <div class="earned-from">
+        <div style="font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:10px;">Earned From</div>
+        <div class="earned-row"><span>🖥️ Dev Track (DT)</span><span style="font-weight:700;color:#5de85d;">+800 RU</span></div>
+        <div class="earned-row"><span>📡 Dev Braze (DB)</span><span style="font-weight:700;color:#5de85d;">+650 RU</span></div>
+        <div class="earned-row"><span>🎨 Face (FACE)</span><span style="font-weight:700;color:#5de85d;">+450 RU</span></div>
+        <div class="earned-row"><span>⚡ Force (FORCE)</span><span style="font-weight:700;color:#5de85d;">+250 RU</span></div>
+      </div>
+    </div>
+    <!-- Achievements -->
+    <div>
+      <div class="card" style="margin-bottom:18px;">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:16px;">🏆 Achievements</div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="achievementList">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:10px;">
+            <div><div style="font-size:13px;font-weight:600;">Won Dev Track Hackathon</div><div style="font-size:11px;color:var(--muted);">March 28, 2026 · Dev Track</div></div>
+            <span class="reward-pill">+500 RU</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:10px;">
+            <div><div style="font-size:13px;font-weight:600;">Speaker at Face Design Summit</div><div style="font-size:11px;color:var(--muted);">March 20, 2026 · Face</div></div>
+            <span class="reward-pill">+200 RU</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:10px;">
+            <div><div style="font-size:13px;font-weight:600;">Volunteered at Force Tech Fest</div><div style="font-size:11px;color:var(--muted);">March 10, 2026 · Force</div></div>
+            <span class="reward-pill">+100 RU</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:12px;">📊 Activity</div>
+        <div style="display:flex;gap:16px;">
+          <div style="flex:1;text-align:center;padding:14px;background:var(--surface);border-radius:12px;">
+            <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:20px;color:var(--accent);">8</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;">Events</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:14px;background:var(--surface);border-radius:12px;">
+            <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:20px;color:var(--accent);">3</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;">Wins</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:14px;background:var(--surface);border-radius:12px;">
+            <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:20px;color:var(--accent);">#4</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;">Rank</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="card" style="margin-bottom:28px;">
+    <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:18px;">🏆 Campus Leaderboard</div>
+    <div id="leaderboard">
+    <div class="leaderboard-item">
+      <div class="rank top1">1</div>
+      <div class="avatar">👨‍💻</div>
+      <div class="student-info"><div class="student-name">Arjun Sharma</div><div class="student-dept">CS · 3rd Year</div></div>
+      <div style="text-align:right;">
+        <div class="token-balance">2,150 RU</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">DT:800 DB:650 FACE:450 FORCE:250</div>
+      </div>
+    </div>
+    <div class="leaderboard-item">
+      <div class="rank top2">2</div>
+      <div class="avatar">👩‍💻</div>
+      <div class="student-info"><div class="student-name">Sneha Reddy</div><div class="student-dept">CS · 4th Year</div></div>
+      <div style="text-align:right;">
+        <div class="token-balance">1,980 RU</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">DT:1200 DB:0 FACE:580 FORCE:200</div>
+      </div>
+    </div>
+    <div class="leaderboard-item">
+      <div class="rank top3">3</div>
+      <div class="avatar">👩‍🎨</div>
+      <div class="student-info"><div class="student-name">Priya Patel</div><div class="student-dept">ECE · 3rd Year</div></div>
+      <div style="text-align:right;">
+        <div class="token-balance">1,750 RU</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">DT:0 DB:900 FACE:650 FORCE:200</div>
+      </div>
+    </div>
+    <div class="leaderboard-item">
+      <div class="rank ">4</div>
+      <div class="avatar">👩‍🔧</div>
+      <div class="student-info"><div class="student-name">Riya Nair</div><div class="student-dept">ECE · 2nd Year</div></div>
+      <div style="text-align:right;">
+        <div class="token-balance">1,450 RU</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">DT:300 DB:700 FACE:0 FORCE:450</div>
+      </div>
+    </div>
+    <div class="leaderboard-item">
+      <div class="rank ">5</div>
+      <div class="avatar">👨‍🔬</div>
+      <div class="student-info"><div class="student-name">Karan Mehta</div><div class="student-dept">CS · 4th Year</div></div>
+      <div style="text-align:right;">
+        <div class="token-balance">1,200 RU</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">DT:600 DB:400 FACE:100 FORCE:100</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Redeem Section -->
+  <div style="margin-bottom:28px;">
+    <div class="section-title" style="font-size:20px;margin-bottom:6px;">🛒 Redeem RU Tokens</div>
+    <div class="section-sub">Use your RU tokens for real campus benefits</div>
+    <div class="grid-4" id="redeemGrid">
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">🍱</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Canteen Meal</div>
+        <div class="redeem-cost">100 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Any meal at the main canteen</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Canteen Meal',100)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">📚</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Library Premium</div>
+        <div class="redeem-cost">200 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Priority access & extra books</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Library Premium',200)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">👕</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">RU Merch</div>
+        <div class="redeem-cost">1000 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Official Reva University hoodie</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('RU Merch',1000)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">🎪</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Fest Pass</div>
+        <div class="redeem-cost">500 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Entry to annual college fest</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Fest Pass',500)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">🧺</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Hostel Laundry</div>
+        <div class="redeem-cost">150 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">2 loads at the hostel</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Hostel Laundry',150)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">🚗</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Parking Sticker</div>
+        <div class="redeem-cost">300 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Monthly campus parking</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Parking Sticker',300)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">🖨️</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Print Credits</div>
+        <div class="redeem-cost">50 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">50 pages of printing</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Print Credits',50)">Redeem</button>
+      </div>
+      <div class="redeem-card">
+        <div style="font-size:28px;margin-bottom:8px;">🏋️</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;margin-bottom:4px;">Gym Access</div>
+        <div class="redeem-cost">400 RU</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">1 month gym membership</div>
+        <button class="btn-outline" style="width:100%;font-size:11px;" onclick="redeemItem('Gym Access',400)">Redeem</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+<div class="page" id="page-admin" style="display:none;">
+  <div style="margin-bottom:28px;">
+    <div class="section-title">⚙️ Club Admin Panel</div>
+    <div class="section-sub">Post events, send tokens, manage your club's activity on Shardeum</div>
+  </div>
+
+  <!-- Role select -->
+  <div class="form-group" style="max-width:300px;margin-bottom:28px;">
+    <label class="form-label">You are logged in as</label>
+    <select class="form-select" id="adminClub" onchange="updateAdminClub()">
+      <option value="DT">🖥️ Dev Track (CS)</option>
+      <option value="DB">📡 Dev Braze (ECE)</option>
+      <option value="FACE">🎨 Face (CS)</option>
+      <option value="FORCE">⚡ Force (ECE)</option>
+    </select>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="adminTab(&#39;post&#39;,this)">Post Event</button>
+    <button class="tab" onclick="adminTab(&#39;send&#39;,this)">Send Tokens</button>
+    <button class="tab" onclick="adminTab(&#39;register&#39;,this)">Register Club</button>
+  </div>
+
+  <!-- Post Event Tab -->
+  <div id="admin-post">
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:20px;">📅 Post New Event</div>
+        <div class="form-group"><label class="form-label">Event Name</label><input class="form-input" id="evtName" placeholder="e.g. Dev Track Workshop 2026"></div>
+        <div class="form-group"><label class="form-label">Description</label><input class="form-input" id="evtDesc" placeholder="Short description of the event"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="evtDate" type="date"></div>
+          <div class="form-group"><label class="form-label">Time</label><input class="form-input" id="evtTime" type="time"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Attend Reward (RU)</label><input class="form-input" type="number" id="evtAttend" placeholder="50"></div>
+          <div class="form-group"><label class="form-label">Win Reward (RU)</label><input class="form-input" type="number" id="evtWin" placeholder="500"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Prize Money (₹)</label><input class="form-input" type="number" id="evtPrize" placeholder="10000 (0 if none)"></div>
+        <button class="btn-primary" style="width:100%;" onclick="postEvent()">📅 Post Event on Shardeum</button>
+      </div>
+      <div class="card" style="background:var(--surface);">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:14px;">Your Recent Events</div>
+        <div id="adminEventList" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="padding:12px;background:var(--card);border-radius:10px;border:1.5px solid var(--border);">
+            <div style="font-size:13px;font-weight:600;">Dev Track Hackathon 2026</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">March 28 · 24 registrations</div>
+            <div style="display:flex;gap:6px;margin-top:6px;"><span class="reward-pill">+50 attend</span><span class="reward-pill">+500 win</span></div>
+          </div>
+          <div style="padding:12px;background:var(--card);border-radius:10px;border:1.5px solid var(--border);">
+            <div style="font-size:13px;font-weight:600;">ML Workshop — Intro to AI</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">April 5 · 18 registrations</div>
+            <div style="display:flex;gap:6px;margin-top:6px;"><span class="reward-pill">+50 attend</span><span class="reward-pill">+200 speaker</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Tokens Tab -->
+  <div id="admin-send" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:20px;">🎁 Send Tokens to Student</div>
+        <div class="form-group">
+          <label class="form-label">Select Student</label>
+          <select class="form-select" id="rewardStudent">
+            <option value="">Choose student...</option>
+            <option>Arjun Sharma</option><option>Priya Patel</option>
+            <option>Riya Nair</option><option>Karan Mehta</option>
+            <option>Sneha Reddy</option><option>Vikram Singh</option><option>Ananya Das</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Amount (RU)</label><input class="form-input" type="number" id="rewardAmount" placeholder="100"></div>
+          <div class="form-group">
+            <label class="form-label">Club Token Source</label>
+            <select class="form-select" id="rewardToken">
+              <option value="DT">DT (Dev Track)</option>
+              <option value="DB">DB (Dev Braze)</option>
+              <option value="FACE">FACE (Face)</option>
+              <option value="FORCE">FORCE (Force)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Reason</label><input class="form-input" id="rewardReason" placeholder="e.g. Won Hackathon 2026"></div>
+        <button class="btn-primary" style="width:100%;" onclick="sendReward()">⚡ Send &amp; Convert to RU</button>
+        <div style="margin-top:12px;font-size:11px;color:var(--muted);text-align:center;">
+          Club token sent → auto-converts to RU in student wallet → recorded on Shardeum
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:16px;">📋 Recent Rewards Sent</div>
+        <div id="rewardLog" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">No rewards sent yet. Send the first one!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Club Tab -->
+  <div id="admin-register" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:20px;">🏛️ Register New Club</div>
+        <div class="form-group"><label class="form-label">Club Name</label><input class="form-input" id="newClubName" placeholder="e.g. Photography Club"></div>
+        <div class="form-group"><label class="form-label">Department / Branch</label><input class="form-input" id="newClubDept" placeholder="e.g. All Branches"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Token Symbol (3-5 chars)</label><input class="form-input" id="newClubSymbol" placeholder="PHOTO" maxlength="5" oninput="this.value=this.value.toUpperCase()"></div>
+          <div class="form-group"><label class="form-label">Club Icon (emoji)</label><input class="form-input" id="newClubIcon" placeholder="📸"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Initial Token Supply (for club use)</label><input class="form-input" type="number" id="newClubSupply" placeholder="50000"></div>
+        <div class="form-group"><label class="form-label">Faculty Advisor Name</label><input class="form-input" id="newClubAdvisor" placeholder="Prof. Ravi Kumar"></div>
+        <button class="btn-primary" style="width:100%;" onclick="registerClub()">🚀 Deploy Club Token on Shardeum</button>
+        <div style="margin-top:12px;text-align:center;"><span class="chain-badge">🟢 Deploys on Shardeum EVM Testnet</span></div>
+      </div>
+      <div class="card" style="background:var(--surface);">
+        <div style="font-family:&#39;Unbounded&#39;,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:14px;">ℹ️ What Happens When You Register</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">1</div>
+            <div><div style="font-size:13px;font-weight:600;">Your Club Token Gets Created</div><div style="font-size:11px;color:var(--muted);">A real ERC-20 token on Shardeum with your symbol</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">2</div>
+            <div><div style="font-size:13px;font-weight:600;">Your Club Appears on Platform</div><div style="font-size:11px;color:var(--muted);">Listed in Clubs page with your events visible</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">3</div>
+            <div><div style="font-size:13px;font-weight:600;">Auto-Convert Enabled</div><div style="font-size:11px;color:var(--muted);">Your club tokens automatically convert to RU for students</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">4</div>
+            <div><div style="font-size:13px;font-weight:600;">You Can Post Events &amp; Send Rewards</div><div style="font-size:11px;color:var(--muted);">Full admin access from this panel</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TX LOG ══════════════════ -->
+<div class="page" id="page-txlog">
+  <div style="margin-bottom:28px;">
+    <div class="section-title">🔗 Blockchain Tx Log</div>
+    <div class="section-sub">Every action on CampusChain is recorded forever on Shardeum</div>
+  </div>
+  <div class="card">
+    <div id="txList">
+    <div class="tx-item">
+      <div class="tx-icon convert">🔁</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">DT → RU Conversion: Arjun Sharma</div>
+        <div class="tx-hash">0x7f3a1b...e9c2</div>
+        <div class="tx-detail">50 DT tokens → 50 RU · Dev Track Hackathon</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <div class="tx-time">2 mins ago</div>
+        <a href="https://explorer-mezame.shardeum.org/transaction/0x7f3a1b...e9c2" target="_blank" style="font-size:10px;color:var(--accent);text-decoration:none;border:1.5px solid rgba(74,0,128,.3);padding:2px 8px;border-radius:100px;font-weight:700;">🔍 Explorer ↗</a>
+      </div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-icon send">💸</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">Reward Sent: 500 FORCE → Riya Nair</div>
+        <div class="tx-hash">0x4d9e2c...f1a8</div>
+        <div class="tx-detail">Won Force Robotics Fest 2026</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <div class="tx-time">15 mins ago</div>
+        <a href="https://explorer-mezame.shardeum.org/transaction/0x4d9e2c...f1a8" target="_blank" style="font-size:10px;color:var(--accent);text-decoration:none;border:1.5px solid rgba(74,0,128,.3);padding:2px 8px;border-radius:100px;font-weight:700;">🔍 Explorer ↗</a>
+      </div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-icon create">🚀</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">Token Deployed: FACE (Face Club)</div>
+        <div class="tx-hash">0x9b1f3d...c7e4</div>
+        <div class="tx-detail">Supply: 50,000 · Face CS Club</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <div class="tx-time">1 hour ago</div>
+        <a href="https://explorer-mezame.shardeum.org/transaction/0x9b1f3d...c7e4" target="_blank" style="font-size:10px;color:var(--accent);text-decoration:none;border:1.5px solid rgba(74,0,128,.3);padding:2px 8px;border-radius:100px;font-weight:700;">🔍 Explorer ↗</a>
+      </div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-icon convert">🔁</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">DB → RU Conversion: Priya Patel</div>
+        <div class="tx-hash">0x2c8a4f...b3d1</div>
+        <div class="tx-detail">100 DB tokens → 100 RU · IoT Workshop</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <div class="tx-time">2 hours ago</div>
+        <a href="https://explorer-mezame.shardeum.org/transaction/0x2c8a4f...b3d1" target="_blank" style="font-size:10px;color:var(--accent);text-decoration:none;border:1.5px solid rgba(74,0,128,.3);padding:2px 8px;border-radius:100px;font-weight:700;">🔍 Explorer ↗</a>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="success-icon" id="modalIcon">✅</div>
+    <h2 id="modalTitle">Done!</h2>
+    <p id="modalSubtitle">Transaction recorded on Shardeum</p>
+    <div id="modalDetails"></div>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle">Success</div>
+  <div class="toast-body" id="toastBody"></div>
+</div>
+
+<script>
+// ── PARTICLES
+(function(){
+  const cv=document.getElementById('particleCanvas'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  window.addEventListener('resize',resize);resize();
+  for(let i=0;i<50;i++) pts.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c:['rgba(74,0,128,','rgba(212,80,10,'][Math.floor(Math.random()*2)],a:Math.random()*.35+.1});
+  function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c+p.a+')';ctx.fill();});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.strokeStyle=`rgba(74,0,128,${.05*(1-d/110)})`;ctx.lineWidth=.5;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}}requestAnimationFrame(draw);}draw();
+})();
+
+// ── CONFETTI
+const cc=document.getElementById('confettiCanvas'),cctx=cc.getContext('2d');
+cc.width=window.innerWidth;cc.height=window.innerHeight;
+window.addEventListener('resize',()=>{cc.width=window.innerWidth;cc.height=window.innerHeight;});
+let cfp=[];
+function launchConfetti(){cfp=[];const cols=['var(--accent)','#d4500a','#1a6b1a','#ffd700','var(--accent-h)','#e86020'];for(let i=0;i<130;i++)cfp.push({x:Math.random()*cc.width,y:-10,w:Math.random()*10+4,h:Math.random()*6+3,color:cols[~~(Math.random()*cols.length)],vx:(Math.random()-.5)*6,vy:Math.random()*4+2,rot:Math.random()*360,vrot:(Math.random()-.5)*8,alpha:1});ac();}
+function ac(){cctx.clearRect(0,0,cc.width,cc.height);cfp=cfp.filter(p=>p.alpha>.01);if(!cfp.length)return;cfp.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.vrot;p.vy+=.12;p.alpha-=.012;cctx.save();cctx.globalAlpha=p.alpha;cctx.translate(p.x,p.y);cctx.rotate(p.rot*Math.PI/180);cctx.fillStyle=p.color;cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cctx.restore();});requestAnimationFrame(ac);}
+
+// ── LOGIN
+let currentRole = null;
+let activeTab = 'student';
+
+function switchLoginTab(tab) {
+  activeTab = tab;
+  document.getElementById('studentForm').style.display = tab==='student'?'block':'none';
+  document.getElementById('adminForm').style.display = tab==='admin'?'block':'none';
+  document.getElementById('tabStudent').style.background = tab==='student'?'var(--accent)':'transparent';
+  document.getElementById('tabStudent').style.color = tab==='student'?'#fff':'var(--muted)';
+  document.getElementById('tabAdmin').style.background = tab==='admin'?'var(--accent)':'transparent';
+  document.getElementById('tabAdmin').style.color = tab==='admin'?'#fff':'var(--muted)';
+  document.getElementById('loginError').style.display='none';
+}
+
+function doLogin() {
+  const err = document.getElementById('loginError');
+  if(activeTab === 'student') {
+    const u = document.getElementById('studentUsername').value.trim();
+    const p = document.getElementById('studentPassword').value.trim();
+    if(u === 'student@reva.edu' && p === 'student123') {
+      currentRole = 'student';
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('accountBtn').innerHTML = '🎓';
+      document.getElementById('accountBtn').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'block';
+      document.getElementById('logoutBtn').innerHTML = '🎓 Student · Logout ↩';
+      showToast('✅ Welcome, Student!', 'Logged in as Student');
+      showPage('home');
+    } else {
+      err.style.display = 'block';
+      document.getElementById('studentPassword').value = '';
+    }
+  } else {
+    const u = document.getElementById('adminUsername').value.trim();
+    const p = document.getElementById('adminPassword').value.trim();
+    if(u === 'admin@reva.edu' && p === 'admin123') {
+      currentRole = 'admin';
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('accountBtn').innerHTML = '🏛️';
+      document.getElementById('accountBtn').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'block';
+      document.getElementById('logoutBtn').innerHTML = '🏛️ Admin · Logout ↩';
+      document.getElementById('nav-admin').style.display = 'block';
+      showToast('✅ Welcome, Club Admin!', 'Logged in as Admin');
+      showPage('home');
+    } else {
+      err.style.display = 'block';
+      document.getElementById('adminPassword').value = '';
+    }
+  }
+}
+
+function doLogout() {
+  currentRole = null;
+  document.getElementById('logoutBtn').style.display = 'none';
+  document.getElementById('accountBtn').style.display = 'block';
+  document.getElementById('accountBtn').innerHTML = '👤';
+  document.getElementById('nav-admin').style.display = 'none';
+  document.getElementById('studentUsername').value = '';
+  document.getElementById('studentPassword').value = '';
+  document.getElementById('adminUsername').value = '';
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('loginError').style.display = 'none';
+  switchLoginTab('student');
+  document.getElementById('loginPage').style.display = 'flex';
+}
+
+// Guard admin page — only admins can access
+const _origShowPage = typeof showPage === 'function' ? showPage : null;
+
+// ── DATA
+const CLUBS = [
+  {id:'DT',name:'Dev Track',dept:'Computer Science (CS)',icon:'🖥️',color:'var(--accent)',desc:'The premier CS club at Reva. Focuses on full-stack development, hackathons, and competitive programming.',members:89,events:12,totalRU:14200},
+  {id:'DB',name:'Dev Braze',dept:'Electronics & Communication (ECE)',icon:'📡',color:'#d4500a',desc:'ECE club dedicated to embedded systems, IoT, circuit design, and hardware hackathons.',members:67,events:9,totalRU:9800},
+  {id:'FACE',name:'Face',dept:'Computer Science (CS)',icon:'🎨',color:'#a06800',desc:'Design and UI/UX club. Focuses on product design, branding, Figma, and creative technology.',members:54,events:7,totalRU:7600},
+  {id:'FORCE',name:'Force',dept:'Electronics & Communication (ECE)',icon:'⚡',color:'#1a6b1a',desc:'ECE innovation club working on robotics, automation, power systems, and tech competitions.',members:72,events:10,totalRU:11400},
+];
+
+const EVENTS = [
+  {club:'DT',name:'Dev Track Hackathon 2026',desc:'24-hour hackathon. Build something amazing. Top teams win cash + massive token rewards.',date:'March 28, 2026',time:'9:00 AM',attend:50,win:500,prize:10000},
+  {club:'DB',name:'Dev Braze IoT Workshop',desc:'Hands-on Arduino and ESP32 workshop. Build your first IoT device with mentors.',date:'April 3, 2026',time:'10:00 AM',attend:50,win:0,prize:0},
+  {club:'FACE',name:'Face Design Summit',desc:'UI/UX design challenge. Redesign a real campus app. Best design wins and gets implemented.',date:'April 7, 2026',time:'11:00 AM',attend:50,win:300,prize:5000},
+  {club:'FORCE',name:'Force Robotics Fest',desc:'Autonomous robot battle competition. Build, program, and compete. All branches welcome.',date:'April 12, 2026',time:'9:30 AM',attend:50,win:500,prize:8000},
+  {club:'DT',name:'ML & AI Bootcamp',desc:'3-day intensive on machine learning. Python, scikit-learn, real projects. Certification included.',date:'April 15, 2026',time:'10:00 AM',attend:100,win:200,prize:0},
+  {club:'DB',name:'PCB Design Sprint',desc:'Design a real PCB in 4 hours using KiCad. Top 3 boards get manufactured for free.',date:'April 18, 2026',time:'2:00 PM',attend:50,win:300,prize:3000},
+];
+
+const REDEEM_ITEMS = [
+  {name:'Canteen Meal',icon:'🍱',cost:100,desc:'Any meal at the main canteen'},
+  {name:'Library Premium',icon:'📚',cost:200,desc:'Priority access & extra books'},
+  {name:'CampusChain Hoodie',icon:'👕',cost:1000,desc:'Official RU branded merch'},
+  {name:'Fest Pass',icon:'🎪',cost:500,desc:'Entry to annual college fest'},
+  {name:'Hostel Laundry',icon:'🧺',cost:150,desc:'2 loads at the hostel'},
+  {name:'Parking Sticker',icon:'🚗',cost:300,desc:'Monthly campus parking'},
+  {name:'Xerox Credits',icon:'🖨️',cost:50,desc:'50 pages of printing'},
+  {name:'Gym Access',icon:'🏋️',cost:400,desc:'1 month gym membership'},
+];
+
+const STUDENTS = [
+  {name:'Arjun Sharma',dept:'CS · 3rd Year',emoji:'👨‍💻',ru:2150,breakdown:{DT:800,DB:650,FACE:450,FORCE:250}},
+  {name:'Sneha Reddy',dept:'CS · 4th Year',emoji:'👩‍💻',ru:1980,breakdown:{DT:1200,DB:0,FACE:580,FORCE:200}},
+  {name:'Priya Patel',dept:'ECE · 3rd Year',emoji:'👩‍🎨',ru:1750,breakdown:{DT:0,DB:900,FACE:650,FORCE:200}},
+  {name:'Riya Nair',dept:'ECE · 2nd Year',emoji:'👩‍🔧',ru:1450,breakdown:{DT:300,DB:700,FACE:0,FORCE:450}},
+  {name:'Karan Mehta',dept:'CS · 4th Year',emoji:'👨‍🔬',ru:1200,breakdown:{DT:600,DB:400,FACE:100,FORCE:100}},
+];
+
+let txLog = [
+  {type:'convert',icon:'🔁',text:'DT → RU Conversion: Arjun Sharma',hash:'0x7f3a1b...e9c2',time:'2 mins ago',detail:'50 DT tokens → 50 RU · Dev Track Hackathon'},
+  {type:'send',icon:'💸',text:'Reward Sent: 500 FORCE → Riya Nair',hash:'0x4d9e2c...f1a8',time:'15 mins ago',detail:'Won Force Robotics Fest 2026'},
+  {type:'create',icon:'🚀',text:'Token Deployed: FACE (Face Club)',hash:'0x9b1f3d...c7e4',time:'1 hour ago',detail:'Supply: 50,000 · Face CS Club'},
+  {type:'convert',icon:'🔁',text:'DB → RU Conversion: Priya Patel',hash:'0x2c8a4f...b3d1',time:'2 hours ago',detail:'100 DB tokens → 100 RU · IoT Workshop'},
+];
+
+let walletConnected=false,walletAddress='';
+const SHARDEUM_TESTNET={chainId:'0x1FB7',chainName:'Shardeum EVM Testnet',nativeCurrency:{name:'SHM',symbol:'SHM',decimals:18},rpcUrls:['https://api-mezame.shardeum.org'],blockExplorerUrls:['https://explorer-mezame.shardeum.org']};
+const EXPLORER='https://explorer-mezame.shardeum.org';
+
+// ── WALLET
+async function connectWallet(){
+  const btn=document.getElementById('connectBtn');if(walletConnected)return;
+  if(typeof window.ethereum!=='undefined'){
+    try{btn.textContent='⏳ Connecting...';
+      const accounts=await window.ethereum.request({method:'eth_requestAccounts'});walletAddress=accounts[0];
+      try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:SHARDEUM_TESTNET.chainId}]});}
+      catch(se){if(se.code===4902)await window.ethereum.request({method:'wallet_addEthereumChain',params:[SHARDEUM_TESTNET]});}
+      walletConnected=true;const short=walletAddress.slice(0,6)+'...'+walletAddress.slice(-4);
+      btn.innerHTML=`<span class="wallet-dot"></span>${short}`;btn.classList.add('connected');
+      showToast('✅ Connected — Shardeum Testnet',walletAddress);
+      document.getElementById('networkStatus').innerHTML=`<span class="badge" style="background:rgba(255,255,255,.2);color:#5de85d;">● Connected</span><a href="https://explorer-mezame.shardeum.org" target="_blank" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:11px;">Explorer ↗</a>`;
+    }catch(e){btn.textContent='🦊 Connect Wallet';showToast('Connection Failed',e.message);}
+  } else {
+    walletConnected=true;walletAddress='0xDemo...1234';
+    btn.innerHTML=`<span class="wallet-dot"></span>Demo Mode`;btn.classList.add('connected');
+    showToast('Demo Mode Active','Install MetaMask for real Shardeum interaction');
+  }
+}
+
+// ── NAV
+function showPage(page){
+  // Guard: only admins can access Club Admin page
+  if(page==='admin' && currentRole !== 'admin'){
+    showToast('🔒 Access Denied','Club Admin is for admins only. Please login as Admin.');
+    return;
+  }
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const target = document.getElementById('page-'+page);
+  target.style.display = '';
+  target.classList.add('active');
+  const navEl = document.getElementById('nav-'+page);
+  if(navEl) navEl.classList.add('active');
+  if(page==='clubs')renderClubs();
+  if(page==='events')renderEvents('all');
+  if(page==='student')renderLeaderboard();
+  if(page==='txlog')renderTxLog();
+  window.scrollTo(0,0);
+}
+
+// ── RENDER CLUBS
+function renderClubs(){
+  document.getElementById('clubGrid').innerHTML=CLUBS.map(c=>`
+    <div class="club-card" style="border-left:6px solid ${c.color};">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:12px;background:${c.color}22;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid ${c.color}44;">${c.icon}</div>
+          <div>
+            <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;">${c.name}</div>
+            <div style="font-size:11px;color:var(--muted);">${c.dept}</div>
+          </div>
+        </div>
+        <div style="background:${c.color};color:#fff;padding:4px 12px;border-radius:100px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;">${c.id}</div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;">${c.desc}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;">
+        <div style="background:var(--surface);border-radius:10px;padding:10px;text-align:center;">
+          <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;color:${c.color};">${c.members}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;">Members</div>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:10px;text-align:center;">
+          <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;color:${c.color};">${c.events}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;">Events</div>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:10px;text-align:center;">
+          <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;color:${c.color};">${(c.totalRU/1000).toFixed(1)}K</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;">RU Issued</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-send" style="flex:1;font-size:11px;padding:9px;" onclick="filterEventsAndGo('${c.id}')">View Events →</button>
+      </div>
+    </div>`).join('');
+}
+
+// ── RENDER EVENTS
+function filterEvents(clubId, btn){
+  if(btn){document.querySelectorAll('#clubFilter .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
+  renderEvents(clubId);
+}
+function filterEventsAndGo(clubId){
+  showPage('events');
+  setTimeout(()=>{
+    const btns=document.querySelectorAll('#clubFilter .tab');
+    btns.forEach(b=>{if(b.textContent===clubId||(clubId==='DT'&&b.textContent==='Dev Track')||(clubId==='DB'&&b.textContent==='Dev Braze')||(clubId==='FACE'&&b.textContent==='Face')||(clubId==='FORCE'&&b.textContent==='Force')){b.classList.add('active');}else{b.classList.remove('active');}});
+    renderEvents(clubId);
+  },100);
+}
+function renderEvents(filter){
+  const events=filter==='all'?EVENTS:EVENTS.filter(e=>e.club===filter);
+  const clubMap={DT:CLUBS[0],DB:CLUBS[1],FACE:CLUBS[2],FORCE:CLUBS[3]};
+  document.getElementById('eventGrid').innerHTML=events.map(ev=>{
+    const cl=clubMap[ev.club];
+    return`<div class="event-card" style="border-left:5px solid ${cl.color};">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;">${ev.name}</div>
+        <span class="badge" style="background:${cl.color}22;color:${cl.color};">${cl.icon} ${cl.name}</span>
+      </div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;">${ev.desc}</div>
+      <div style="display:grid;grid-template-columns:${ev.win>0?'1fr 1fr 1fr':'1fr 1fr'};gap:8px;margin-bottom:14px;">
+        <div style="background:var(--surface);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Attend</div>
+          <div style="font-weight:700;color:var(--accent);font-size:14px;">+${ev.attend} RU</div>
+          <div style="font-size:9px;color:var(--muted);">via ${ev.club} token</div>
+        </div>
+        ${ev.win>0?`<div style="background:var(--surface);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Win</div>
+          <div style="font-weight:700;color:var(--gold);font-size:14px;">+${ev.win} RU</div>
+          <div style="font-size:9px;color:var(--muted);">via ${ev.club} token</div>
+        </div>`:''}
+        ${ev.prize>0?`<div style="background:var(--surface);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Prize</div>
+          <div style="font-weight:700;color:var(--green);font-size:14px;">₹${ev.prize.toLocaleString()}</div>
+          <div style="font-size:9px;color:var(--muted);">cash prize</div>
+        </div>`:`<div style="background:var(--surface);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Type</div>
+          <div style="font-weight:700;color:var(--muted);font-size:13px;">Workshop</div>
+        </div>`}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:11px;color:var(--muted);">📅 ${ev.date} · ${ev.time}</div>
+        <button class="btn-send" style="padding:8px 16px;font-size:11px;" onclick="registerEvent('${ev.name}','${ev.club}',${ev.attend})">Register →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER LEADERBOARD & REDEEM
+function renderLeaderboard(){
+  document.getElementById('leaderboard').innerHTML=STUDENTS.map((s,i)=>`
+    <div class="leaderboard-item">
+      <div class="rank ${i===0?'top1':i===1?'top2':i===2?'top3':''}">${i+1}</div>
+      <div class="avatar">${s.emoji}</div>
+      <div class="student-info"><div class="student-name">${s.name}</div><div class="student-dept">${s.dept}</div></div>
+      <div style="text-align:right;">
+        <div class="token-balance">${s.ru.toLocaleString()} RU</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">DT:${s.breakdown.DT} DB:${s.breakdown.DB} FACE:${s.breakdown.FACE} FORCE:${s.breakdown.FORCE}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('redeemGrid').innerHTML=REDEEM_ITEMS.map(r=>`
+    <div class="redeem-card">
+      <div style="font-size:28px;margin-bottom:8px;">${r.icon}</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:4px;">${r.name}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">${r.desc}</div>
+      <div class="redeem-cost">${r.cost} RU</div>
+      <button class="btn-outline" style="width:100%;margin-top:10px;font-size:11px;" onclick="redeemItem('${r.name}',${r.cost})">Redeem</button>
+    </div>`).join('');
+}
+
+// ── TX LOG
+function renderTxLog(){
+  document.getElementById('txList').innerHTML=txLog.map(tx=>`
+    <div class="tx-item">
+      <div class="tx-icon ${tx.type}">${tx.icon}</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">${tx.text}</div>
+        <div class="tx-hash">${tx.hash}</div>
+        <div class="tx-detail">${tx.detail}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <div class="tx-time">${tx.time}</div>
+        <a href="${EXPLORER}/transaction/${tx.hash}" target="_blank" style="font-size:10px;color:var(--accent);text-decoration:none;border:1.5px solid rgba(74,0,128,.3);padding:2px 8px;border-radius:100px;font-weight:700;">🔍 Explorer ↗</a>
+      </div>
+    </div>`).join('');
+}
+
+// ── ACTIONS
+function registerEvent(name, clubSymbol, amount){
+  if(!walletConnected){showToast('⚠️ Connect Wallet','Connect MetaMask first to register');return;}
+  const btn=event.target;btn.textContent='⏳ Registering...';btn.disabled=true;
+  setTimeout(()=>{
+    const ft=fakeTx();
+    txLog.unshift({type:'convert',icon:'🔁',text:`${clubSymbol} → RU: Event Registration for ${name}`,hash:ft,time:'Just now',detail:`+${amount} ${clubSymbol} → +${amount} RU · Recorded on Shardeum`});
+    document.getElementById('stat-txns').textContent=parseInt(document.getElementById('stat-txns').textContent)+1;
+    document.getElementById('modalIcon').textContent='🎯';
+    document.getElementById('modalTitle').textContent='Registered!';
+    document.getElementById('modalSubtitle').textContent=`You're in! Tokens will be sent after the event`;
+    document.getElementById('modalDetails').innerHTML=`
+      <div class="tx-detail-row"><span class="label">Event</span><span class="value green">${name}</span></div>
+      <div class="tx-detail-row"><span class="label">Attend Reward</span><span class="value green">+${amount} ${clubSymbol} → +${amount} RU</span></div>
+      <div class="tx-detail-row"><span class="label">How It Works</span><span class="value">${clubSymbol} auto-converts to RU in wallet</span></div>
+      <div class="tx-detail-row"><span class="label">Tx Hash</span><span class="value">${ft}</span></div>
+      <div class="tx-detail-row"><span class="label">Network</span><span class="value green">Shardeum EVM Testnet (Chain 8119)</span></div>
+      <div class="tx-detail-row"><span class="label">Explorer</span><a href="${EXPLORER}/transaction/${ft}" target="_blank" style="color:var(--accent);font-size:12px;font-weight:700;">View on Explorer ↗</a></div>`;
+    document.getElementById('successModal').classList.add('show');launchConfetti();
+    btn.textContent='✅ Registered!';btn.disabled=false;
+  },1500);
+}
+
+function sendReward(){
+  const student=document.getElementById('rewardStudent').value;
+  const amount=parseInt(document.getElementById('rewardAmount').value);
+  const token=document.getElementById('rewardToken').value;
+  const reason=document.getElementById('rewardReason').value;
+  if(!student||!amount){showToast('⚠️ Missing Fields','Fill in all reward details');return;}
+  const btn=event.target;btn.textContent='⏳ Sending on Shardeum...';btn.disabled=true;
+  setTimeout(()=>{
+    const ft=fakeTx();
+    txLog.unshift({type:'convert',icon:'🔁',text:`${token} → RU: ${amount} sent to ${student}`,hash:ft,time:'Just now',detail:`Reason: ${reason||'Participation'} · Auto-converted to RU`});
+    document.getElementById('stat-txns').textContent=parseInt(document.getElementById('stat-txns').textContent)+1;
+    const log=document.getElementById('rewardLog');
+    const ni=document.createElement('div');ni.style.cssText='padding:12px;background:var(--surface);border-radius:10px;border:1.5px solid var(--border);';
+    ni.innerHTML=`<div style="font-size:13px;font-weight:600;">${student}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${reason||'Participation'}</div><div style="display:flex;gap:6px;margin-top:6px;"><span class="reward-pill">+${amount} ${token}</span><span class="badge badge-green">→ +${amount} RU</span></div>`;
+    if(log.children[0]&&log.children[0].textContent.includes('No rewards'))log.innerHTML='';
+    log.insertBefore(ni,log.firstChild);
+    document.getElementById('modalIcon').textContent='💸';
+    document.getElementById('modalTitle').textContent='Tokens Sent & Converted!';
+    document.getElementById('modalSubtitle').textContent=`${amount} ${token} → ${amount} RU in ${student}'s wallet`;
+    document.getElementById('modalDetails').innerHTML=`
+      <div class="tx-detail-row"><span class="label">Recipient</span><span class="value green">${student}</span></div>
+      <div class="tx-detail-row"><span class="label">Club Token Sent</span><span class="value green">${amount} ${token}</span></div>
+      <div class="tx-detail-row"><span class="label">RU Received</span><span class="value green">${amount} RU (1:1)</span></div>
+      <div class="tx-detail-row"><span class="label">Source Recorded</span><span class="value">Earned from ${token} token</span></div>
+      <div class="tx-detail-row"><span class="label">Tx Hash</span><span class="value">${ft}</span></div>
+      <div class="tx-detail-row"><span class="label">Explorer</span><a href="${EXPLORER}/transaction/${ft}" target="_blank" style="color:var(--accent);font-size:12px;font-weight:700;">View on Explorer ↗</a></div>`;
+    document.getElementById('successModal').classList.add('show');launchConfetti();
+    btn.textContent='⚡ Send & Convert to RU';btn.disabled=false;
+  },1800);
+}
+
+function postEvent(){
+  const name=document.getElementById('evtName').value;
+  const desc=document.getElementById('evtDesc').value;
+  const date=document.getElementById('evtDate').value;
+  const attend=document.getElementById('evtAttend').value||50;
+  if(!name||!date){showToast('⚠️ Missing Fields','Event name and date are required');return;}
+  const btn=event.target;btn.textContent='⏳ Posting on Shardeum...';btn.disabled=true;
+  setTimeout(()=>{
+    const ft=fakeTx();
+    const clubId=document.getElementById('adminClub').value;
+    const cl=CLUBS.find(c=>c.id===clubId);
+    EVENTS.unshift({club:clubId,name,desc:desc||'New event',date,time:'TBD',attend:parseInt(attend),win:parseInt(document.getElementById('evtWin').value)||0,prize:parseInt(document.getElementById('evtPrize').value)||0});
+    txLog.unshift({type:'create',icon:'📅',text:`Event Posted: ${name}`,hash:ft,time:'Just now',detail:`${cl.name} · Attend Reward: +${attend} RU`});
+    document.getElementById('modalIcon').textContent='📅';
+    document.getElementById('modalTitle').textContent='Event Posted!';
+    document.getElementById('modalSubtitle').textContent=`${name} is now live on CampusChain`;
+    document.getElementById('modalDetails').innerHTML=`
+      <div class="tx-detail-row"><span class="label">Event</span><span class="value green">${name}</span></div>
+      <div class="tx-detail-row"><span class="label">Club</span><span class="value green">${cl.icon} ${cl.name} (${cl.id})</span></div>
+      <div class="tx-detail-row"><span class="label">Attend Reward</span><span class="value green">+${attend} ${clubId} → +${attend} RU</span></div>
+      <div class="tx-detail-row"><span class="label">Tx Hash</span><span class="value">${ft}</span></div>
+      <div class="tx-detail-row"><span class="label">Explorer</span><a href="${EXPLORER}/transaction/${ft}" target="_blank" style="color:var(--accent);font-size:12px;font-weight:700;">View on Explorer ↗</a></div>`;
+    document.getElementById('successModal').classList.add('show');launchConfetti();
+    btn.textContent='📅 Post Event on Shardeum';btn.disabled=false;
+  },1800);
+}
+
+function registerClub(){
+  const name=document.getElementById('newClubName').value;
+  const symbol=document.getElementById('newClubSymbol').value;
+  const icon=document.getElementById('newClubIcon').value||'🏛️';
+  const dept=document.getElementById('newClubDept').value;
+  if(!name||!symbol||!dept){showToast('⚠️ Missing Fields','Fill club name, dept, and symbol');return;}
+  const btn=event.target;btn.textContent='⏳ Deploying Token...';btn.disabled=true;
+  setTimeout(()=>{
+    const ft=fakeTx(),fa=fakeAddr();
+    CLUBS.push({id:symbol,name,dept,icon,color:'#4a0080',desc:`Newly registered club on CampusChain.`,members:1,events:0,totalRU:0});
+    txLog.unshift({type:'create',icon:'🚀',text:`Club Token Deployed: ${name} (${symbol})`,hash:ft,time:'Just now',detail:`New club registered on Shardeum · Contract: ${fa}`});
+    document.getElementById('stat-tokens').textContent=CLUBS.length;
+    document.getElementById('modalIcon').textContent='🏛️';
+    document.getElementById('modalTitle').textContent=`${name} is Live!`;
+    document.getElementById('modalSubtitle').textContent=`Club token ${symbol} deployed on Shardeum`;
+    document.getElementById('modalDetails').innerHTML=`
+      <div class="tx-detail-row"><span class="label">Club Name</span><span class="value green">${icon} ${name}</span></div>
+      <div class="tx-detail-row"><span class="label">Token Symbol</span><span class="value green">${symbol}</span></div>
+      <div class="tx-detail-row"><span class="label">Department</span><span class="value">${dept}</span></div>
+      <div class="tx-detail-row"><span class="label">Contract Address</span><span class="value">${fa}</span></div>
+      <div class="tx-detail-row"><span class="label">Tx Hash</span><span class="value">${ft}</span></div>
+      <div class="tx-detail-row"><span class="label">Explorer</span><a href="${EXPLORER}/transaction/${ft}" target="_blank" style="color:var(--accent);font-size:12px;font-weight:700;">View on Explorer ↗</a></div>`;
+    document.getElementById('successModal').classList.add('show');launchConfetti();
+    btn.textContent='🚀 Deploy Club Token on Shardeum';btn.disabled=false;
+  },2000);
+}
+
+function redeemItem(name, cost){
+  const bal=parseInt(document.getElementById('studentBalance').textContent.replace(',',''));
+  if(bal<cost){showToast('⚠️ Insufficient Balance',`You need ${cost} RU but have ${bal} RU`);return;}
+  const btn=event.target;btn.textContent='⏳';btn.disabled=true;
+  setTimeout(()=>{
+    const ft=fakeTx();
+    document.getElementById('studentBalance').textContent=(bal-cost).toLocaleString();
+    txLog.unshift({type:'send',icon:'🛒',text:`Redemption: ${name}`,hash:ft,time:'Just now',detail:`-${cost} RU · Student Portal Redemption`});
+    document.getElementById('modalIcon').textContent='🛒';
+    document.getElementById('modalTitle').textContent='Redeemed!';
+    document.getElementById('modalSubtitle').textContent=`${name} — ${cost} RU deducted`;
+    document.getElementById('modalDetails').innerHTML=`
+      <div class="tx-detail-row"><span class="label">Item</span><span class="value green">${name}</span></div>
+      <div class="tx-detail-row"><span class="label">Cost</span><span class="value">${cost} RU</span></div>
+      <div class="tx-detail-row"><span class="label">New Balance</span><span class="value green">${(bal-cost).toLocaleString()} RU</span></div>
+      <div class="tx-detail-row"><span class="label">Tx Hash</span><span class="value">${ft}</span></div>
+      <div class="tx-detail-row"><span class="label">Explorer</span><a href="${EXPLORER}/transaction/${ft}" target="_blank" style="color:var(--accent);font-size:12px;font-weight:700;">View on Explorer ↗</a></div>`;
+    document.getElementById('successModal').classList.add('show');launchConfetti();
+    btn.textContent='Redeem';btn.disabled=false;
+  },1200);
+}
+
+// ── ADMIN TABS
+function adminTab(tab, btn){
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  ['post','send','register'].forEach(t=>document.getElementById('admin-'+t).style.display=t===tab?'block':'none');
+}
+function updateAdminClub(){
+  const sel=document.getElementById('adminClub').value;
+  const clubMap={DT:'DT (Dev Track)',DB:'DB (Dev Braze)',FACE:'FACE (Face)',FORCE:'FORCE (Force)'};
+  document.getElementById('rewardToken').value=sel;
+}
+
+// ── UTILS
+function fakeTx(){return'0x'+Array.from({length:6},()=>Math.floor(Math.random()*16).toString(16)).join('')+'...'+Array.from({length:4},()=>Math.floor(Math.random()*16).toString(16)).join('');}
+function fakeAddr(){return'0x'+Array.from({length:4},()=>Math.floor(Math.random()*16).toString(16)).join('').toUpperCase()+'...'+Array.from({length:4},()=>Math.floor(Math.random()*16).toString(16)).join('').toUpperCase();}
+function closeModal(){document.getElementById('successModal').classList.remove('show');}
+function showToast(title,body){document.getElementById('toastTitle').textContent=title;document.getElementById('toastBody').textContent=body;const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000);}
+
+// ── INIT
+renderLeaderboard();
+renderTxLog();
+
+// ── LOGIN MODAL (legacy — kept for reference only)
+function openLoginModal() {
+  // Now handled by full login page
+}
+function closeLoginModal(e) {
+  // Now handled by full login page
+}
+
+function loginAs(role) {
+  currentRole = role;
+  document.getElementById('loginOverlay').classList.remove('show');
+
+  const btn = document.getElementById('accountBtn');
+  const adminLink = document.getElementById('nav-admin');
+  const adminPage = document.getElementById('page-admin');
+
+  if (role === 'student') {
+    // Hide Club Admin nav link and page
+    adminLink.style.display = 'none';
+    adminPage.style.display = 'none';
+    // Update account button
+    btn.textContent = '🎓';
+    btn.style.background = 'var(--green)';
+    btn.style.borderColor = 'var(--green)';
+    btn.style.color = '#fff';
+    // Go to student wallet page
+    showPage('student');
+    showToast('🎓 Student Mode', 'Welcome! View your events and wallet below.');
+  } else {
+    // Show Club Admin nav link
+    adminLink.style.display = '';
+    // Update account button
+    btn.textContent = '🏛️';
+    btn.style.background = 'var(--accent)';
+    btn.style.borderColor = 'var(--accent)';
+    btn.style.color = '#fff';
+    // Go to admin page
+    showPage('admin');
+    showToast('🏛️ Club Admin Mode', 'Full access enabled. Manage your club tokens.');
+  }
+}
+</script>
+
+
+</body></html>
